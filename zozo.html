@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0">
+<title>صفات زهرتي الجميلة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1c0f16;
+    --bg2:#2c1520;
+    --bg3:#3a1a29;
+    --cream:#f8ecdd;
+    --cream-dim:#d8c4bb;
+    --gold:#e0b168;
+    --gold-soft:#a9814a;
+    --rose:#eeb3c2;
+    --rose-deep:#c15b74;
+    --mauve:#7c4a63;
+    --shadow: 0 18px 50px rgba(0,0,0,.5);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at 25% 0%, #34182a 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 20%, #2c1520 0%, transparent 50%),
+      var(--bg);
+    color:var(--cream);
+    font-family:'Tajawal', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.disp{font-family:'Amiri', serif;}
+  button{ touch-action:manipulation; }
+
+  #petal-field{ position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden; }
+  .petal{
+    position:absolute; top:-6%;
+    width:12px; height:15px;
+    background: linear-gradient(160deg, var(--rose), var(--rose-deep));
+    border-radius: 60% 8% 60% 8%;
+    opacity:.7;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.35));
+    animation-name: drift, spin;
+    animation-timing-function: linear, linear;
+    animation-iteration-count: infinite, infinite;
+    will-change: transform;
+  }
+  @keyframes drift{
+    0%{ transform: translateY(-10vh) translateX(0); }
+    100%{ transform: translateY(112vh) translateX(var(--drift-x, 30px)); }
+  }
+  @keyframes spin{ 0%{ rotate:0deg; } 100%{ rotate:360deg; } }
+
+  /* =====================================================
+     SPLASH — 3D flower intro
+  ===================================================== */
+  #splash{
+    position:fixed; inset:0; z-index:200;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:
+      radial-gradient(ellipse at 50% 25%, #401d30 0%, transparent 60%),
+      var(--bg);
+    text-align:center; padding: calc(var(--safe-top) + 20px) 22px calc(var(--safe-bottom) + 20px);
+    transition: opacity .6s ease;
+  }
+  #splash.hide{ opacity:0; pointer-events:none; }
+  #splash .eyebrow{ color:var(--rose); letter-spacing:3px; font-size:11px; font-weight:700; text-transform:uppercase; }
+  #splash h1{
+    font-size:clamp(28px, 8.4vw, 42px);
+    margin:8px 0 6px; line-height:1.35; max-width:320px;
+    background:linear-gradient(180deg, var(--cream) 20%, var(--gold) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 4px 24px rgba(224,177,104,.15);
+  }
+  #splash .splash-sub{ font-size:12.5px; color:var(--cream-dim); margin-bottom:6px; }
+
+  #flower3d-wrap{ perspective:800px; margin:22px 0 6px; cursor:pointer; touch-action:manipulation; }
+  #flower3d{
+    position:relative; width:196px; height:196px;
+    transform-style:preserve-3d;
+    animation: sway 5s ease-in-out infinite;
+  }
+  @keyframes sway{
+    0%,100%{ transform:rotateX(20deg) rotateZ(-2deg); }
+    50%{ transform:rotateX(16deg) rotateZ(2deg); }
+  }
+  .f3d-leaf-shadow{
+    position:absolute; top:50%; left:50%; width:44px; height:80px; margin:-40px 0 0 -22px;
+    background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.28));
+    border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
+    transform-origin:50% 100%;
+  }
+  .f3d-petal{
+    position:absolute; top:50%; left:50%; width:44px; height:82px;
+    margin:-41px 0 0 -22px;
+    background: linear-gradient(200deg, #fbe7ec 0%, var(--rose) 42%, var(--rose-deep) 100%);
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    transform-origin: 50% 100%;
+    box-shadow: 0 6px 16px rgba(0,0,0,.35), inset 6px -10px 16px rgba(193,91,116,.45), inset -4px 6px 10px rgba(255,255,255,.35);
+    transition: transform .9s cubic-bezier(.22,.6,.32,1), opacity .8s ease;
+  }
+  .f3d-petal::after{
+    content:"";
+    position:absolute; top:14%; left:28%; width:26%; height:46%;
+    background:linear-gradient(200deg, rgba(255,255,255,.55), transparent 70%);
+    border-radius:50%;
+    filter:blur(1px);
+  }
+  #f3d-center{
+    position:absolute; top:50%; left:50%; width:44px; height:44px; margin:-22px 0 0 -22px;
+    border-radius:50%;
+    background: radial-gradient(circle at 34% 28%, #fcecc0, var(--gold) 55%, var(--gold-soft) 100%);
+    box-shadow: 0 8px 18px rgba(0,0,0,.4), inset 0 -6px 10px rgba(169,129,74,.55);
+    transform: translateZ(14px);
+    transition: transform .5s ease, opacity .5s ease;
+  }
+  #flower3d-shadow{
+    width:118px; height:20px; border-radius:50%;
+    background: radial-gradient(ellipse, rgba(0,0,0,.42), transparent 72%);
+    margin-top:0px; filter:blur(2px);
+  }
+  #splash-start{
+    margin-top:24px; background:transparent; border:1px solid var(--gold); color:var(--gold);
+    padding:14px 38px; border-radius:99px; font-family:'Tajawal'; font-weight:700; font-size:15px;
+    cursor:pointer; transition: all .3s ease, opacity .4s ease;
+  }
+  #splash-start:active{ transform:scale(.96); background:var(--gold); color:var(--bg); }
+  .splash-hint{ margin-top:12px; font-size:11.5px; color:var(--cream-dim); opacity:.65; transition:opacity .4s ease; }
+
+  /* =====================================================
+     STICKY BAR
+  ===================================================== */
+  #progress-wrap{
+    position:fixed; top:0; right:0; left:0; z-index:50;
+    display:flex; align-items:center; gap:10px;
+    padding: calc(var(--safe-top) + 8px) 16px 8px;
+    background:rgba(28,15,22,.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom:1px solid rgba(224,177,104,.2);
+  }
+  #mini-flower{ width:28px; height:28px; flex:0 0 auto; position:relative; transition: transform .25s ease; }
+  #mini-flower.pulse{ transform:scale(1.35); }
+  #mini-flower svg{ width:100%; height:100%; overflow:visible; }
+  .mini-petal{ transform-origin:90px 90px; fill:url(#miniPetalGrad); opacity:.12; transition: opacity .5s ease, filter .5s ease; }
+  #progress-track{
+    flex:1; height:7px; border-radius:99px;
+    background:rgba(255,255,255,.08); overflow:hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.4);
+  }
+  #progress-fill{
+    height:100%; width:0%;
+    background:linear-gradient(90deg, var(--mauve), var(--rose-deep), var(--gold));
+    border-radius:99px;
+    transition:width .5s ease;
+  }
+  #progress-label{ font-size:12px; color:var(--gold); white-space:nowrap; font-weight:700; }
+
+  /* =====================================================
+     HERO
+  ===================================================== */
+  .hero{
+    position:relative; min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:calc(var(--safe-top) + 70px) 20px 40px;
+    z-index:2;
+  }
+  .hero .eyebrow{ color:var(--rose); letter-spacing:3px; font-size:12px; font-weight:700; text-transform:uppercase; }
+  .hero h1{
+    font-size:clamp(56px, 20vw, 96px);
+    margin:6px 0 2px; line-height:1;
+    background:linear-gradient(180deg, var(--cream) 25%, var(--gold) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.tag{ color:var(--cream-dim); max-width:340px; margin:14px auto 26px; font-size:14.5px; line-height:1.9; }
+  #flower-core{ width:150px; height:150px; position:relative; margin:8px 0 26px; z-index:6; }
+  #flower-core svg{ width:100%; height:100%; overflow:visible; }
+  .petal-shape{ transform-origin:90px 90px; fill:url(#petalGrad); opacity:.22; stroke:rgba(224,177,104,.35); stroke-width:1; transition: opacity .5s ease, filter .5s ease; }
+  #flower-center-dot{ fill:var(--gold); }
+  #flower-glow{
+    position:absolute; inset:-30%; border-radius:50%;
+    background:radial-gradient(circle, rgba(224,177,104,.18), transparent 65%);
+    z-index:-1; animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ transform:scale(1); opacity:.8;} 50%{ transform:scale(1.12); opacity:1;} }
+
+  .start-btn{
+    appearance:none; border:1px solid var(--gold); background:transparent; color:var(--gold);
+    padding:15px 36px; border-radius:99px; font-family:'Tajawal'; font-size:15px; font-weight:700;
+    cursor:pointer; transition: all .3s ease; letter-spacing:.5px;
+  }
+  .start-btn:active{ transform:scale(.96); background:var(--gold); color:var(--bg); }
+  .scroll-hint{ margin-top:22px; font-size:12px; color:var(--cream-dim); opacity:.65; }
+  .scroll-hint .arrow{ display:block; margin:6px auto 0; animation:bob 1.8s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(7px);} }
+
+  /* =====================================================
+     GARDEN
+  ===================================================== */
+  #garden{ position:relative; max-width:520px; margin:0 auto; padding:10px 46px 140px 20px; z-index:2; }
+  #vine-svg{ position:absolute; top:0; bottom:0; right:18px; width:4px; height:100%; z-index:1; }
+  #vine-bg, #vine-fg{ fill:none; stroke-linecap:round; }
+  #vine-bg{ stroke:rgba(255,255,255,.08); stroke-width:3; }
+  #vine-fg{ stroke:var(--rose-deep); stroke-width:3; transition: stroke-dashoffset .2s linear; }
+
+  .level{
+    position:relative; z-index:2; margin-bottom:44px;
+    opacity:0; transform:translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .level.in-view{ opacity:1; transform:translateY(0); }
+
+  .node{
+    position:absolute; top:22px; right:-34px; width:15px; height:15px; border-radius:50%;
+    background:var(--bg); border:3px solid var(--gold-soft); z-index:3; transition: all .4s ease;
+  }
+  .level.complete .node{ background:var(--gold); border-color:var(--gold); box-shadow:0 0 12px var(--gold); }
+
+  .card{
+    background:linear-gradient(165deg, var(--bg3), var(--bg2));
+    border:1px solid rgba(224,177,104,.16);
+    border-radius:20px; padding:22px 18px;
+    box-shadow: var(--shadow); position:relative;
+  }
+  .level.locked .card{ filter:blur(2.5px) saturate(.4); pointer-events:none; user-select:none; }
+  .lock-msg{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:6px; text-align:center; z-index:4;
+    background:rgba(28,15,22,.4); border-radius:20px;
+  }
+  .level:not(.locked) .lock-msg{ display:none; }
+  .lock-msg span:first-child{ font-size:22px; }
+  .lock-msg span:last-child{ font-size:12px; color:var(--cream-dim); }
+
+  .level-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; }
+  .level-num{ color:var(--gold); font-size:12px; font-weight:700; letter-spacing:.5px; }
+  .level-count{ font-size:11px; color:var(--cream-dim); background:rgba(255,255,255,.06); padding:3px 9px; border-radius:99px; }
+  .level h2{ font-size:22px; margin:2px 0 4px; color:var(--cream); }
+  .level .desc{ font-size:12.5px; color:var(--cream-dim); margin-bottom:16px; line-height:1.8; }
+
+  .buds{ display:flex; flex-direction:column; gap:9px; }
+  .bud{
+    background:rgba(255,255,255,.04);
+    border:1px dashed rgba(224,177,104,.4);
+    border-radius:14px; padding:13px 16px; cursor:pointer;
+    font-size:14px; color:var(--gold);
+    transition: all .3s ease; -webkit-user-select:none; user-select:none;
+  }
+  .bud:active{ transform:scale(.98); }
+  .bud .bud-name{ font-weight:700; display:flex; align-items:center; gap:8px; }
+  .bud .bud-name::before{ content:"🌸"; font-size:13px; opacity:.9; }
+  .bud .bud-desc{ display:none; font-size:12.5px; color:var(--cream-dim); margin-top:8px; line-height:1.75; font-weight:400; }
+  .bud.open{
+    cursor:default; border-style:solid; border-color:var(--rose-deep);
+    background:linear-gradient(160deg, rgba(238,179,194,.12), rgba(193,91,116,.06));
+    color:var(--rose); animation: bloom-pop .5s ease;
+  }
+  .bud.open .bud-name::before{ content:"🌺"; }
+  .bud.open .bud-desc{ display:block; }
+  @keyframes bloom-pop{ 0%{ transform:scale(.94);} 55%{ transform:scale(1.015);} 100%{ transform:scale(1);} }
+
+  /* =====================================================
+     FINALE
+  ===================================================== */
+  #finale{
+    position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center;
+    background:rgba(15,7,11,.94); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity:0; pointer-events:none; transition:opacity .8s ease; padding:22px;
+    overflow:hidden;
+  }
+  #finale.show{ opacity:1; pointer-events:auto; }
+  #finale-rays{
+    position:absolute; width:900px; height:900px; border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(224,177,104,.16), transparent 12%, rgba(224,177,104,.16) 24%, transparent 36%, rgba(224,177,104,.16) 48%, transparent 60%, rgba(224,177,104,.16) 72%, transparent 84%, rgba(224,177,104,.16) 96%);
+    animation: rotate-rays 30s linear infinite;
+    opacity:0; transition:opacity 1.2s ease .3s;
+  }
+  #finale.show #finale-rays{ opacity:1; }
+  @keyframes rotate-rays{ 0%{ transform:rotate(0deg); } 100%{ transform:rotate(360deg); } }
+  #finale-card{
+    max-width:400px; width:100%; text-align:center; position:relative;
+    background:linear-gradient(165deg, var(--bg3), var(--bg2));
+    border:1px solid var(--gold); border-radius:24px;
+    padding:34px 26px calc(26px + var(--safe-bottom));
+    box-shadow:0 30px 90px rgba(0,0,0,.6);
+    transform:scale(.85); transition: transform .9s cubic-bezier(.2,1.4,.4,1);
+  }
+  #finale.show #finale-card{ transform:scale(1); }
+  #finale-flower{ width:90px; height:90px; margin:0 auto 6px; }
+  #finale-flower svg{ width:100%; height:100%; overflow:visible; }
+  .finale-petal{ fill:url(#petalGrad); filter:drop-shadow(0 0 10px rgba(224,177,104,.5)); }
+  #finale h2{ font-size:32px; color:var(--gold); margin:4px 0 4px; }
+  #finale .sub{ color:var(--rose); font-size:13px; margin-bottom:16px; letter-spacing:.5px; }
+  #finale p{ font-size:14px; line-height:2.1; color:var(--cream-dim); text-align:right; margin-bottom:22px; }
+  #finale .close-btn{
+    background:var(--gold); color:var(--bg); border:none; border-radius:99px;
+    padding:12px 30px; font-weight:700; cursor:pointer; font-family:'Tajawal'; font-size:14px;
+  }
+  .sparkle{
+    position:absolute; border-radius:50%; background:var(--gold); pointer-events:none;
+    box-shadow:0 0 6px 1px rgba(224,177,104,.8);
+    animation: twinkle 1.4s ease-in-out forwards;
+  }
+  @keyframes twinkle{
+    0%{ transform:scale(0); opacity:0; }
+    35%{ transform:scale(1); opacity:1; }
+    100%{ transform:scale(0); opacity:0; }
+  }
+
+  footer{ text-align:center; padding:24px calc(var(--safe-bottom) + 24px); color:var(--cream-dim); font-size:11px; opacity:.55; position:relative; z-index:2; }
+
+  @media (max-height:680px){
+    #flower3d-wrap{ margin:14px 0 4px; transform:scale(.85); }
+    #splash h1{ margin-bottom:2px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .petal, .petal-shape, .mini-petal, .scroll-hint .arrow, #flower-glow, #finale-rays, .sparkle, #flower3d{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="petal-field"></div>
+
+<!-- ===================== SPLASH ===================== -->
+<div id="splash">
+  <span class="eyebrow">لعبة التفتّح</span>
+  <h1 class="disp">صفات زهرتي الجميلة</h1>
+  <div class="splash-sub">المسي الزهرة، وخليها تتفتّح لك</div>
+
+  <div id="flower3d-wrap">
+    <div id="flower3d">
+      <div id="f3d-center"></div>
+    </div>
+    <div id="flower3d-shadow"></div>
+  </div>
+
+  <button id="splash-start">ابدأ اللعبة</button>
+  <div class="splash-hint">اضغطي على الزهرة أو الزر للبدء</div>
+</div>
+
+<!-- ===================== STICKY BAR ===================== -->
+<div id="progress-wrap">
+  <div id="mini-flower">
+    <svg viewBox="0 0 180 180">
+      <defs>
+        <radialGradient id="miniPetalGrad" cx="50%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#f8dfe6"/>
+          <stop offset="100%" stop-color="#c15b74"/>
+        </radialGradient>
+      </defs>
+      <g id="mini-petal-group"></g>
+      <circle cx="90" cy="90" r="16" fill="var(--gold)"/>
+    </svg>
+  </div>
+  <span id="progress-label">0%</span>
+  <div id="progress-track"><div id="progress-fill"></div></div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <span class="eyebrow">لعبة التفتّح</span>
+  <h1 class="disp">زهرة</h1>
+  <div id="flower-core">
+    <div id="flower-glow"></div>
+    <svg viewBox="0 0 180 180">
+      <defs>
+        <radialGradient id="petalGrad" cx="50%" cy="32%" r="72%">
+          <stop offset="0%" stop-color="#f8dfe6"/>
+          <stop offset="100%" stop-color="#c15b74"/>
+        </radialGradient>
+      </defs>
+      <g id="petal-group"></g>
+      <circle id="flower-center-dot" cx="90" cy="90" r="9"/>
+    </svg>
+  </div>
+  <p class="tag">زهرة فاضية دلوقتي. كل صفة تعرفيها تطير كورقة جديدة لقلبها — لحد ما تتفتّح بالكامل.</p>
+  <button class="start-btn" id="start-btn">ابدأ الرحلة</button>
+  <div class="scroll-hint">مرّري لتبدئي المرحلة الأولى<span class="arrow">↓</span></div>
+</section>
+
+<!-- ===================== GARDEN ===================== -->
+<div id="garden">
+  <svg id="vine-svg" preserveAspectRatio="none">
+    <path id="vine-bg" d=""></path>
+    <path id="vine-fg" d=""></path>
+  </svg>
+</div>
+
+<!-- ===================== FINALE ===================== -->
+<div id="finale">
+  <div id="finale-rays"></div>
+  <div id="finale-card">
+    <div id="finale-flower">
+      <svg viewBox="0 0 180 180">
+        <g id="finale-petal-group"></g>
+        <circle cx="90" cy="90" r="12" fill="var(--gold)"/>
+      </svg>
+    </div>
+    <h2 class="disp">اكتمل التفتّح</h2>
+    <div class="sub">زهرة، كاملة الأوراق</div>
+    <p id="finale-text"></p>
+    <button class="close-btn" id="finale-close">إغلاق</button>
+  </div>
+</div>
+
+<footer>صُنعت بحب — لعبة زهرة</footer>
+
+<script>
+/* ============================================================
+   DATA
+============================================================ */
+const LEVELS = [
+  { title:"الصفات الدينية والأخلاقية", desc:"الجذر الذي تنبت منه كل صفة أخرى.",
+    traits:[
+      ["متدينة بشدة","تخاف الله وتحرص على أداء الفرائض: الصلاة، وقراءة القرآن، والدعاء."],
+      ["ورعة","تخشى الوقوع في الحرام، وتتحرى الحلال في العلاقات والكلام."],
+      ["ناصحة ومُصلحة","تحب نصح الآخرين وتوجيههم للخير، حتى لو كان ذلك على حسابها."],
+      ["عفيفة اللسان","تبتعد عن الألفاظ البذيئة حتى لو جهلت معناها."],
+      ["صادقة وصريحة","لا تحب الكذب أو النفاق، وتصر على الصراحة في العلاقات."],
+      ["أمينة","تحافظ على الأسرار ولا تخون الثقة، وتشدد على ذلك مع الآخرين."]
+    ]},
+  { title:"الصفات الشخصية والاجتماعية", desc:"كيف تبدو حين تكون بين الناس، وبين من تثق بهم.",
+    traits:[
+      ["طيبة القلب","قلبها أبيض، ودودة، وتتعاطف مع الجميع."],
+      ["حساسة جداً","تتأثر بسرعة، وتبكي كثيراً، وتشعر بآلام الآخرين وكأنها آلامها."],
+      ["وفية ومخلصة","تعلّقها بالآخرين عميق وصادق، وتُحب بصدق."],
+      ["اجتماعية ومرحة","تحب الضحك والهزار، وتميل للعب والمرح مع من تثق بهم."],
+      ["شجاعة وجريئة","تدافع عن نفسها وعن حقها، وتواجه المواقف بشجاعة، لكنها تخاف من الحشرات."],
+      ["كريمة ومسامحة","تسامح بسرعة ولا تحمل الضغائن، حتى لمن يخطئون بحقها."],
+      ["حنونة وعطوفة","تشعر بوجع الآخرين وتحاول مواساتهم، ولديها غريزة أمومية قوية."],
+      ["متواضعة","لا ترى نفسها أفضل من غيرها، ولا تتفاخر بإنجازاتها."]
+    ]},
+  { title:"صفات الذكاء والإدراك", desc:"العقل الذي يقرأ ما لا يُقال.",
+    traits:[
+      ["ذكية وفطنة","تمتلك قدرة فائقة على فهم الأشخاص وتحليل الشخصيات من العيون وتعابير الوجه."],
+      ["قارئة للقلوب","تشعر بمشاعر الآخرين وتفهمهم حتى قبل أن يتكلموا."],
+      ["صائبة الحدس","غالباً ما يكون إحساسها صحيحاً في توقّع الأحداث أو مشاعر الآخرين."],
+      ["مفكرة ومتأملة","تحب التفكير والتحليل، وتسعى لفهم نفسها والآخرين."],
+      ["مبدعة وموهوبة","تمتلك مواهب متعددة كالرسم والتصوير والكتابة والتلخيص."]
+    ]},
+  { title:"صفات المظهر والاهتمام بالنفس", desc:"بساطة مقصودة، لا زينة زائدة.",
+    traits:[
+      ["محتشمة في لبسها","تفضّل الملابس الواسعة والحجاب الشرعي، ولا تضع مكياجاً مبالغاً فيه."],
+      ["مهذبة ومرتبة","تنظّم مكانها وأغراضها، وتحب الأشياء المرتبة."],
+      ["تهتم بنفسها باعتدال","تحب العناية بالبشرة والإكسسوارات البسيطة، دون إسراف أو تبرّج."]
+    ]},
+  { title:"الصفات العائلية والمنزلية", desc:"البيت الذي تُشعّ فيه أكثر ما تُشعّ.",
+    traits:[
+      ["بنت بارّة بأهلها","تحب والديها وإخوتها، وتخاف عليهم، وتساعدهم في المنزل."],
+      ["رومانسية وعاطفية","تميل للحب والعاطفة، وتحلم بعلاقة عاطفية ناضجة ومُقدّسة."],
+      ["تخاف على من تحب","غيرتها شديدة على المقرّبين منها، وتخاف من فقدانهم أو أذيّتهم."],
+      ["مرحة في المنزل","تخلق جواً من المرح والضحك مع عائلتها، وتلعب مع إخوتها الصغار."]
+    ]},
+  { title:"صفات خاصة وفريدة", desc:"التفاصيل التي تجعلها هي هي، ولا أحد غيرها.",
+    traits:[
+      ["قدرة على التكيّف","تستطيع تغيير لهجتها وأسلوبها حسب الموقف."],
+      ["تتأثر بالكلمات","الكلمات الطيبة تؤثر فيها بشكل كبير، وتعتبرها أهم من الماديات."],
+      ["مكافحة للظلم","لا تتردد في كشف الظلم والتصدي له، سواء لنفسها أو للآخرين."],
+      ["طموحة","تحلم بمستقبل زاهر، وتسعى لتحقيق أهدافها الدراسية والمهنية."],
+      ["شكورة","تشكر الله والناس على النعم والمعروف، وتقدّر حتى أصغر لفتة طيبة."],
+      ["فيها جانب طفولي","تحتفظ بطفولتها وبساطتها في التعامل، مما يجعلها محبوبة لمن حولها."],
+      ["خجولة","تشعر بالخجل أحياناً، خاصة عندما تتعلّق الأمور بالعواطف."]
+    ]}
+];
+
+const FINALE_TEXT = "يا زهرة… قرأتك ورقة ورقة، وكل ورقة كانت أحلى من اللي قبلها. أول حاجة لمعت هي خوفكِ من ربنا، وبعدها قلبك الطيب اللي بيتّسع للناس كلها حتى لما محدش يستاهل. عقلك بيقرا اللي مايتقالش بالكلام، وحساسيتك المرهفة مش ضعف — دي رقّة قلب قليل أصحابها في الدنيا دي. وفاؤك، وحياؤك، وضحكتك اللي بتملا البيت مرح، كل ده يخليكِ حاجة مختلفة عن أي حد. زهرة، إنتِ فعلاً كنز نادر — وكل ما أعرف عنك حاجة جديدة، بحس إني بحبك أكتر.";
+
+/* ============================================================
+   AMBIENT PETALS
+============================================================ */
+const petalField = document.getElementById('petal-field');
+for(let i=0;i<20;i++){
+  const p = document.createElement('div');
+  p.className='petal';
+  const left = Math.random()*100;
+  const dur = 10 + Math.random()*14;
+  const delay = Math.random()*-20;
+  const size = 7 + Math.random()*10;
+  const driftX = (Math.random()*120-60)+'px';
+  p.style.left = left+'vw';
+  p.style.width = size+'px';
+  p.style.height = (size*1.3)+'px';
+  p.style.setProperty('--drift-x', driftX);
+  p.style.animationDuration = dur+'s, '+(4+Math.random()*4)+'s';
+  p.style.animationDelay = delay+'s, '+(Math.random()*-4)+'s';
+  petalField.appendChild(p);
+}
+
+/* ============================================================
+   SPLASH — build & explode the 3D flower
+============================================================ */
+const flower3d = document.getElementById('flower3d');
+const F3D_PETAL_COUNT = 10;
+for(let i=0;i<F3D_PETAL_COUNT;i++){
+  const angle = (360/F3D_PETAL_COUNT)*i;
+  const petal = document.createElement('div');
+  petal.className = 'f3d-petal';
+  petal.style.transform = `rotateZ(${angle}deg) translateY(-38px) rotateX(38deg)`;
+  petal.dataset.angle = angle;
+  flower3d.insertBefore(petal, document.getElementById('f3d-center'));
+}
+
+let splashDone = false;
+document.body.style.overflow = 'hidden';
+
+function explodeFlower(){
+  if(splashDone) return;
+  splashDone = true;
+
+  document.querySelectorAll('.f3d-petal').forEach((p, i)=>{
+    const angle = (p.dataset.angle * Math.PI/180) + (Math.random()*0.6 - 0.3);
+    const dist = 240 + Math.random()*180;
+    const x = Math.cos(angle - Math.PI/2)*dist;
+    const y = Math.sin(angle - Math.PI/2)*dist - 60;
+    p.style.transform = `translate3d(${x}px, ${y}px, 260px) rotate(${(Math.random()*720-360)}deg) scale(.25)`;
+    p.style.opacity = '0';
+  });
+
+  const center = document.getElementById('f3d-center');
+  center.style.transform = 'translateZ(14px) scale(2.6)';
+  center.style.opacity = '0';
+
+  const title = document.querySelector('#splash .eyebrow');
+  const h1 = document.querySelector('#splash h1');
+  const sub = document.querySelector('#splash .splash-sub');
+  const btn = document.getElementById('splash-start');
+  const hint = document.querySelector('.splash-hint');
+  [title, h1, sub, btn, hint].forEach(el=>{ if(el){ el.style.transition='opacity .4s ease'; el.style.opacity='0'; } });
+
+  burstPetals();
+
+  setTimeout(()=>{
+    const splash = document.getElementById('splash');
+    splash.classList.add('hide');
+    document.body.style.overflow = '';
+    setTimeout(()=>{ splash.style.display='none'; }, 650);
+  }, 750);
+}
+
+document.getElementById('flower3d-wrap').addEventListener('click', explodeFlower);
+document.getElementById('splash-start').addEventListener('click', explodeFlower);
+
+/* ============================================================
+   IN-GAME FLOWERS (SVG petal shape, shared)
+============================================================ */
+const PETAL_PATH = "M90,90 C72,75 69,34 90,9 C111,34 108,75 90,90 Z";
+
+function buildPetalRing(groupEl, gradId){
+  const els = [];
+  LEVELS.forEach((_, i)=>{
+    const angle = (360/LEVELS.length)*i;
+    const el = document.createElementNS('http://www.w3.org/2000/svg','path');
+    el.setAttribute('d', PETAL_PATH);
+    el.setAttribute('class','petal-shape');
+    el.style.fill = `url(#${gradId})`;
+    el.setAttribute('transform', `rotate(${angle} 90 90)`);
+    groupEl.appendChild(el);
+    els.push(el);
+  });
+  return els;
+}
+const heroPetals = buildPetalRing(document.getElementById('petal-group'), 'petalGrad');
+const miniPetals = buildPetalRing(document.getElementById('mini-petal-group'), 'miniPetalGrad');
+miniPetals.forEach(el=> el.classList.add('mini-petal'));
+
+const finalePetalGroup = document.getElementById('finale-petal-group');
+LEVELS.forEach((_, i)=>{
+  const angle = (360/LEVELS.length)*i;
+  const el = document.createElementNS('http://www.w3.org/2000/svg','path');
+  el.setAttribute('d', PETAL_PATH);
+  el.setAttribute('class','finale-petal');
+  el.setAttribute('transform', `rotate(${angle} 90 90)`);
+  finalePetalGroup.appendChild(el);
+});
+
+function updatePetalGraphics(levelOpened){
+  LEVELS.forEach((level, li)=>{
+    const frac = levelOpened[li] / level.traits.length;
+    const opacity = (0.12 + 0.88*frac).toFixed(2);
+    const glow = frac>0 ? `drop-shadow(0 0 ${4+8*frac}px rgba(224,177,104,${0.25+0.45*frac}))` : 'none';
+    heroPetals[li].style.opacity = opacity;
+    heroPetals[li].style.filter = glow;
+    miniPetals[li].style.opacity = opacity;
+    miniPetals[li].style.filter = glow;
+  });
+}
+
+/* ============================================================
+   GARDEN LEVELS
+============================================================ */
+const garden = document.getElementById('garden');
+let totalTraits = 0;
+LEVELS.forEach(l=> totalTraits += l.traits.length);
+let openedCount = 0;
+const levelOpened = LEVELS.map(()=>0);
+
+LEVELS.forEach((level, li)=>{
+  const div = document.createElement('div');
+  div.className = 'level' + (li===0 ? '' : ' locked');
+  div.dataset.index = li;
+  div.innerHTML = `
+    <div class="node"></div>
+    <div class="card">
+      <div class="lock-msg"><span>🔒</span><span>أكملي المرحلة السابقة أولاً</span></div>
+      <div class="level-head">
+        <span class="level-num">المرحلة ${li+1} من ${LEVELS.length}</span>
+        <span class="level-count" data-count>0 / ${level.traits.length}</span>
+      </div>
+      <h2 class="disp">${level.title}</h2>
+      <div class="desc">${level.desc}</div>
+      <div class="buds"></div>
+    </div>
+  `;
+  const budsWrap = div.querySelector('.buds');
+  level.traits.forEach(t=>{
+    const bud = document.createElement('div');
+    bud.className = 'bud';
+    bud.innerHTML = `<div class="bud-name">${t[0]}</div><div class="bud-desc">${t[1]}</div>`;
+    bud.addEventListener('click', ()=>{
+      if(bud.classList.contains('open')) return;
+      bud.classList.add('open');
+      openedCount++;
+      levelOpened[li]++;
+      const countEl = div.querySelector('[data-count]');
+      countEl.textContent = `${levelOpened[li]} / ${level.traits.length}`;
+      updatePetalGraphics(levelOpened);
+      updateProgress();
+      flyPetalToFlower(bud);
+      if(levelOpened[li] === level.traits.length){
+        div.classList.add('complete');
+        unlockNext(li);
+      }
+    });
+    budsWrap.appendChild(bud);
+  });
+  garden.appendChild(div);
+});
+
+function unlockNext(li){
+  const next = garden.querySelector(`.level[data-index="${li+1}"]`);
+  if(next) next.classList.remove('locked');
+}
+
+/* ============================================================
+   FLYING PETAL — bud -> mini flower in top bar
+============================================================ */
+function flyPetalToFlower(startEl){
+  const startRect = startEl.getBoundingClientRect();
+  const targetEl = document.getElementById('mini-flower');
+  const targetRect = targetEl.getBoundingClientRect();
+
+  const petal = document.createElement('div');
+  petal.className = 'petal';
+  petal.style.position = 'fixed';
+  petal.style.left = (startRect.left + startRect.width/2 - 6) + 'px';
+  petal.style.top = (startRect.top + startRect.height/2 - 7) + 'px';
+  petal.style.margin = '0';
+  petal.style.animation = 'none';
+  petal.style.opacity = '.95';
+  petal.style.zIndex = '60';
+  document.body.appendChild(petal);
+
+  const dx = (targetRect.left + targetRect.width/2) - (startRect.left + startRect.width/2);
+  const dy = (targetRect.top + targetRect.height/2) - (startRect.top + startRect.height/2);
+
+  requestAnimationFrame(()=>{
+    petal.style.transition = 'transform .85s cubic-bezier(.25,.6,.3,1), opacity .85s ease';
+    petal.style.transform = `translate(${dx}px, ${dy}px) scale(.35) rotate(280deg)`;
+    petal.style.opacity = '.1';
+  });
+
+  setTimeout(()=>{
+    petal.remove();
+    const mf = document.getElementById('mini-flower');
+    mf.classList.add('pulse');
+    setTimeout(()=> mf.classList.remove('pulse'), 250);
+  }, 850);
+}
+
+/* ============================================================
+   PROGRESS + FINALE
+============================================================ */
+const progressFill = document.getElementById('progress-fill');
+const progressLabel = document.getElementById('progress-label');
+const finale = document.getElementById('finale');
+const finaleText = document.getElementById('finale-text');
+finaleText.textContent = FINALE_TEXT;
+
+function updateProgress(){
+  const pct = Math.round((openedCount/totalTraits)*100);
+  progressFill.style.width = pct+'%';
+  progressLabel.textContent = pct+'%';
+  if(pct >= 100){
+    setTimeout(()=>{ finale.classList.add('show'); burstPetals(); sparkleBurst(); }, 700);
+  }
+}
+
+document.getElementById('finale-close').addEventListener('click', ()=> finale.classList.remove('show'));
+
+function burstPetals(){
+  for(let i=0;i<36;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.style.left = '50vw';
+    p.style.top = '40vh';
+    const angle = Math.random()*Math.PI*2;
+    const dist = 90 + Math.random()*260;
+    const x = Math.cos(angle)*dist+'px';
+    const y = Math.sin(angle)*dist+'px';
+    p.style.animation = 'none';
+    p.style.transition = 'transform 1.5s ease-out, opacity 1.5s ease-out';
+    p.style.opacity = '1';
+    petalField.appendChild(p);
+    requestAnimationFrame(()=>{
+      p.style.transform = `translate(${x}, ${y}) rotate(${Math.random()*720}deg)`;
+      p.style.opacity = '0';
+    });
+    setTimeout(()=> p.remove(), 1600);
+  }
+}
+
+function sparkleBurst(){
+  const card = document.getElementById('finale-card');
+  const rect = card.getBoundingClientRect();
+  for(let i=0;i<26;i++){
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    const size = 3 + Math.random()*5;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = (Math.random()*rect.width)+'px';
+    s.style.top = (Math.random()*rect.height)+'px';
+    s.style.animationDelay = (Math.random()*1.2)+'s';
+    card.appendChild(s);
+    setTimeout(()=> s.remove(), 2600);
+  }
+}
+
+/* ============================================================
+   VINE
+============================================================ */
+const vineSvg = document.getElementById('vine-svg');
+const vineBg = document.getElementById('vine-bg');
+const vineFg = document.getElementById('vine-fg');
+
+function layoutVine(){
+  const h = garden.scrollHeight;
+  vineSvg.setAttribute('viewBox', `0 0 4 ${h}`);
+  vineSvg.style.height = h+'px';
+  const d = `M2,0 L2,${h}`;
+  vineBg.setAttribute('d', d);
+  vineFg.setAttribute('d', d);
+  vineFg.style.strokeDasharray = h;
+  vineFg.style.strokeDashoffset = h;
+  vineFg.dataset.len = h;
+}
+window.addEventListener('load', layoutVine);
+window.addEventListener('resize', layoutVine);
+setTimeout(layoutVine, 300);
+
+/* ============================================================
+   SCROLL REVEAL + VINE GROWTH
+============================================================ */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view'); });
+}, {threshold:.2});
+document.querySelectorAll('.level').forEach(l=> io.observe(l));
+
+window.addEventListener('scroll', ()=>{
+  const len = parseFloat(vineFg.dataset.len || 0);
+  if(len){
+    const ratio = Math.min(Math.max((window.scrollY - garden.offsetTop + window.innerHeight*0.6)/garden.scrollHeight,0),1);
+    vineFg.style.strokeDashoffset = len - (len*ratio);
+  }
+}, {passive:true});
+
+document.getElementById('start-btn').addEventListener('click', ()=> garden.scrollIntoView({behavior:'smooth'}));
+</script>
+</body>
+</html>
